@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Battery Boost</string>
+    <string name="tile_label">Boost</string>
+    <string name="accessibility_label">Battery Boost mode switcher</string>
+    <string name="accessibility_description">Picks Performance or Balanced in Honor\'s Battery mode dialog when you tap the Boost tile. It only acts on Honor\'s battery screen and only right after a tap.</string>
+</resources>
