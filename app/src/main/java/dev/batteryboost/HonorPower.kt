@@ -43,7 +43,10 @@ object HonorPower {
 
     fun batteryPageIntent(): Intent =
         Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            .addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or
+                    Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
+            )
 
     private fun switcherId(context: Context): String =
         ComponentName(context, ModeSwitchService::class.java).flattenToString()
