@@ -1,6 +1,6 @@
 # Honor Magic 8 Pro Battery Boost
 
-A quick settings tile for the Honor Magic 8 Pro (MagicOS) that turns on gaming mode with one tap:
+A quick settings tile for the Honor Magic 8 Pro (MagicOS) that switches two of Honor's battery features together, for gaming while the phone is plugged in:
 
 - **Boost on:** Battery mode → **Performance**, and **battery bypass** (charge separation) on.
 - **Boost off:** Battery mode → **Balanced**, and bypass off.
