@@ -10,6 +10,8 @@ import android.graphics.drawable.Icon
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
+import android.view.Window
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -25,6 +27,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
         val pad = (16 * resources.displayMetrics.density).toInt()
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -58,11 +61,20 @@ class MainActivity : Activity() {
                 .setPrimaryClip(ClipData.newPlainText("Battery Boost failure", report))
         }
 
-        setContentView(ScrollView(this).apply { addView(column) })
+        val scroll = ScrollView(this).apply {
+            addView(column)
+            setOnApplyWindowInsetsListener { view, insets ->
+                val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                insets
+            }
+        }
+        setContentView(scroll)
     }
 
     override fun onResume() {
         super.onResume()
+        HonorPower.enableSwitcher(this)
         refresh()
     }
 
@@ -72,7 +84,7 @@ class MainActivity : Activity() {
             return
         }
         if (Boost.begin(this, on)) startActivity(HonorPower.batteryPageIntent())
-        refresh()
+        finishAndRemoveTask()
     }
 
     private fun requestTile() {

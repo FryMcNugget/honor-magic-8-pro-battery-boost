@@ -100,17 +100,17 @@ class ModeSwitchService : AccessibilityService() {
         clicks = 0
         if (success) Boost.clearFailure(this)
         Boost.refreshTile(this)
-        closing = 3
+        closing = 6
         nextActionAt = SystemClock.uptimeMillis() + 300
     }
 
     private fun closeBatteryPage() {
         val root = rootInActiveWindow
-        if (root?.packageName != HonorPower.SYSTEM_MANAGER) {
+        if (root != null && root.packageName != HonorPower.SYSTEM_MANAGER) {
             closing = 0
             return
         }
-        performGlobalAction(GLOBAL_ACTION_BACK)
+        if (root != null) performGlobalAction(GLOBAL_ACTION_BACK)
         closing--
         nextActionAt = SystemClock.uptimeMillis() + 350
     }
